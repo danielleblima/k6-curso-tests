@@ -1,5 +1,7 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { htmlReport } from 'https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js';
+
 
 export default function () {
   const url = 'http://localhost:8080/api/cars';  // URL da sua API simulada no Wiremock
@@ -16,4 +18,11 @@ export default function () {
 
   // Aguarda 1 segundo entre as requisições
   sleep(1);
+}
+
+// Exportando o resumo em HTML
+export function handleSummary(data) {
+  return {
+    "../report/test-consulta.html": htmlReport(data), // Gera o relatório em HTML
+  };
 }
